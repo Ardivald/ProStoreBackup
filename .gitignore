@@ -1,0 +1,24 @@
+# Сборки, тестовые базы, архивы, локальные конфигурации и секреты.
+/dist/
+/bin/
+/obj/
+*.exe
+*.dll
+*.pdb
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.pending
+*.log
+*.user
+*.sln.DotSettings.user
+settings.json
+settings.local.json
+*.env
+.env
+*.key
+*.pem
+*.pfx
+*.tmp
+Thumbs.db
