@@ -181,11 +181,11 @@ namespace ProStoreBackup {
             int left=(int)(Height*.68f),width=Math.Max(1,Width-left-7);
             var flags=TextFormatFlags.WordBreak|TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix;
             using(var hintFont=new Font(Font.FontFamily,Font.Size*.87f,FontStyle.Regular)) {
-                int captionHeight=TextRenderer.MeasureText(g,Caption,Font,new Size(width,Int32.MaxValue),flags).Height;
-                int hintHeight=TextRenderer.MeasureText(g,"Поддержать проект",hintFont,new Size(width,Int32.MaxValue),flags).Height;
+                int captionHeight=TextRenderer.MeasureText(g,"Поддержать проект",Font,new Size(width,Int32.MaxValue),flags).Height;
+                int hintHeight=TextRenderer.MeasureText(g,Caption,hintFont,new Size(width,Int32.MaxValue),flags).Height;
                 int top=Math.Max(3,(Height-captionHeight-hintHeight-3)/2);
-                TextRenderer.DrawText(g,Caption,Font,new Rectangle(left,top,width,captionHeight),Ink,flags);
-                TextRenderer.DrawText(g,"Поддержать проект",hintFont,new Rectangle(left,top+captionHeight+3,width,hintHeight),Color.FromArgb(217,201,173),flags);
+                TextRenderer.DrawText(g,"Поддержать проект",Font,new Rectangle(left,top,width,captionHeight),Ink,flags);
+                TextRenderer.DrawText(g,Caption,hintFont,new Rectangle(left,top+captionHeight+3,width,hintHeight),Color.FromArgb(217,201,173),flags);
             }
         }
         // Все пиктограммы рисуются в координатах 32×32 без внешних изображений.
