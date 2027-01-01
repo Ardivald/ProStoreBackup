@@ -40,9 +40,9 @@ class Preview033 {
      int height=(int)(68*zoom),width=(int)(188*zoom)-(int)(height*.68f)-7;
      var flags=TextFormatFlags.WordBreak|TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix;
      using(var font=new Font("Segoe UI",9*zoom,FontStyle.Bold))using(var hintFont=new Font("Segoe UI",9*zoom*.87f)){
-       int hintHeight=TextRenderer.MeasureText(g,"Поддержать проект",hintFont,new Size(width,Int32.MaxValue),flags).Height;
+       int hintHeight=TextRenderer.MeasureText(g,"Поддержать проект",font,new Size(width,Int32.MaxValue),flags).Height;
        for(int i=0;i<DonationButton.CaptionCount;i++)using(var variant=new DonationButton(new DonationButton.Choice(0,i))){
-         int captionHeight=TextRenderer.MeasureText(g,variant.Caption,font,new Size(width,Int32.MaxValue),flags).Height;
+         int captionHeight=TextRenderer.MeasureText(g,variant.Caption,hintFont,new Size(width,Int32.MaxValue),flags).Height;
          Assert(captionHeight+hintHeight+6<=height,"Donation caption clipped: "+variant.Caption+" / "+zoom);
        }
      }
